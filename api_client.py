@@ -9,5 +9,5 @@ def fetch_users():
         response.raise_for_status()
         print(response.json())
     except requests.RequestException as err:
-        print(f"Rquest Failed: {err}")
+        print(f"Request Failed: {err}")
 fetch_users()
