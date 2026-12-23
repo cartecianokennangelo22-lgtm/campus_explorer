@@ -16,6 +16,23 @@ def normalize_users(raw_records):
         cities.append(city)
         companies.append(company)
 
+    filter_users(names, "Gwenborough", cities)
+
+def filter_users(users, search_text, city):
+    if search_text == "" or not search_text:
+        for user in users:
+            print(user)
+    else:
+        filtered_list = []
+        for i in range(len(users)):
+            user = users[i]
+            city_name = city[i]
+            if search_text.lower() == user.lower() or search_text.lower() == city_name.lower():
+                filtered_list.append(user)
+                print(f"{i+1}. {user}\n")
+        if not filtered_list:
+            print("No users found!")
+
 with open("sample.json", "r", encoding="utf-8") as data:
     sample = json.load(data)
     normalize_users(sample)
