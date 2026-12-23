@@ -7,7 +7,9 @@ def fetch_users():
     try:
         response = requests.get(url, timeout=10)
         response.raise_for_status()
-        print(response.json())
+
+        with open("sample.json", "w", encoding="utf-8") as sample:
+            json.dump(response.json(), sample, indent=2)
     except requests.RequestException as err:
         print(f"Request Failed: {err}")
 fetch_users()
