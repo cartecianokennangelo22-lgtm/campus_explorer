@@ -8,7 +8,7 @@ def normalize_users(raw_records):
     companies = []
 
     for record in raw_records:
-        city = record.get("city", "Unknown")
+        city = record.get("address", {}).get("city", "Unknown")
         company = record.get("company", "Unknown")
         ids.append(record["id"])
         names.append(record["name"])
