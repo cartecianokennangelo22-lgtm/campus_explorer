@@ -1,5 +1,4 @@
 import json
-
 import requests
 
 def fetch_users():
