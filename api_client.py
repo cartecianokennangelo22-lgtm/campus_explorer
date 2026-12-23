@@ -8,6 +8,6 @@ def fetch_users():
         response = requests.get(url, timeout=10)
         response.raise_for_status()
         print(response.json())
-    except json.JSONDecodeError as err:
-        print(f"Invalid JSON: {err.msg}")
+    except requests.RequestException as err:
+        print(f"Rquest Failed: {err}")
 fetch_users()
